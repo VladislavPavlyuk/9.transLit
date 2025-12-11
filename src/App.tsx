@@ -6,23 +6,15 @@ import './App.css';
 
 const STORAGE_KEY = 'transliteration-input-text';
 
-/**
- * Main functional component of the application
- * Uses useState hook for state management
- */
+
 function App(): React.JSX.Element {
   // State: stores the input text
-  // Uses useState hook to manage component state
-  const [inputText, setInputText] = useState<string>('');
-
-  // useEffect: Load saved text from localStorage on component mount
-  // This effect runs once when the component is mounted
-  useEffect(() => {
+  // Uses useState hook with lazy initializer to load from localStorage
+  // This avoids calling setState in useEffect and prevents cascading renders
+  const [inputText, setInputText] = useState<string>(() => {
     const savedText = localStorage.getItem(STORAGE_KEY);
-    if (savedText) {
-      setInputText(savedText);
-    }
-  }, []); // Empty dependency array means this effect runs only once on mount
+    return savedText || '';
+  });
 
   // useEffect: Save text to localStorage whenever inputText changes
   // This effect runs every time inputText changes
